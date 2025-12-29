@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuun Quran Academy | Online Quran & Arabic Classes</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2F5E52;
+            --secondary: #F4F1EA;
+            --accent: #C5A059;
+            --text: #333333;
+            --white: #ffffff;
+            --shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); background-color: var(--secondary); line-height: 1.5; }
+        h1, h2, h3 { font-family: 'Merriweather', serif; color: var(--primary); }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 50px 0; }
+        .text-center { text-align: center; }
+        .hidden { display: none; }
+        
+        /* Utility for alternating backgrounds */
+        .bg-white { background-color: var(--white); }
+        .bg-beige { background-color: var(--secondary); }
+
+        /* --- HEADER --- */
+        header { background: var(--white); box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; height: 65px; }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 100%; }
+        .logo { font-size: 1.3rem; font-weight: 700; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        
+        .header-socials { display: flex; gap: 12px; margin-left: auto; margin-right: 20px; }
+        .header-socials a { color: var(--primary); font-size: 1.1rem; transition: 0.3s; }
+        .header-socials a:hover { color: var(--accent); transform: translateY(-2px); }
+
+        .cta-btn { background: var(--accent); color: var(--white); padding: 8px 22px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; border: none; cursor: pointer; white-space: nowrap; }
+        .cta-btn:hover { background: #b08d45; transform: translateY(-2px); }
+
+        /* --- HERO --- */
+        .hero { 
+            background: linear-gradient(rgba(47, 94, 82, 0.9), rgba(47, 94, 82, 0.8)), url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover; 
+            background-position: center; 
+            color: var(--white); 
+            padding: 40px 0; 
+            display: flex;
+            align-items: center;
+            min-height: auto; 
+        }
+        
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; width: 100%; }
+        
+        .hero-text h1 { color: var(--white); font-size: 2.4rem; margin-bottom: 15px; line-height: 1.2; }
+        .hero-text p { font-size: 1rem; margin-bottom: 20px; opacity: 0.95; }
+        .hero-text ul { list-style: none; margin-bottom: 20px; }
+        .hero-text li { margin-bottom: 8px; display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+        .hero-text i { color: var(--accent); }
+
+        .hero-social { margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+        .hero-social p { font-size: 0.85rem; margin-bottom: 10px; opacity: 0.9; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-social-links { display: flex; gap: 12px; }
+        .hero-social-links a { width: 38px; height: 38px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; text-decoration: none; transition: 0.3s; }
+        .hero-social-links a:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+        /* --- FORM (COMPACT & FIXED SCROLLING) --- */
+        .form-card { 
+            background: var(--white); 
+            padding: 25px 30px; 
+            border-radius: 12px; 
+            box-shadow: var(--shadow); 
+            color: var(--text);
+            width: 100%;
+            max-width: 420px; 
+            margin-left: auto; 
+            scroll-margin-top: 90px;
+        }
+        
+        .form-card h3 { text-align: center; margin-bottom: 20px; font-size: 1.4rem; color: var(--primary); }
+
+        .form-group { margin-bottom: 12px; } 
+        .form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 0.85rem; color: #444; }
+        
+        .form-control { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 6px; 
+            font-family: inherit; 
+            font-size: 0.9rem;
+            background: #fff; 
+        }
+        .form-control:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px rgba(47, 94, 82, 0.2); }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .phone-group { display: flex; gap: 8px; }
+        .phone-code-input { width: 90px; flex-shrink: 0; }
+        
+        .submit-btn { width: 100%; background: var(--primary); color: var(--white); padding: 12px; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .submit-btn:hover { background: #234a40; transform: translateY(-2px); }
+
+        .input-helper { font-size: 0.75rem; color: #777; display: block; margin-top: 3px; }
+
+        /* --- IMPACT SECTION (DEFAULT) --- */
+        .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .impact-card { background: white; padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid var(--accent); transition: 0.3s; }
+        .impact-card:hover { transform: translateY(-5px); }
+        .impact-number { font-size: 2.2rem; font-weight: 800; color: var(--primary); display: block; line-height: 1; margin-bottom: 10px; font-family: 'Merriweather', serif; }
+        .impact-text { font-size: 0.95rem; color: #555; font-weight: 500; }
+        .impact-icon { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
+
+        /* --- SECTIONS --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        
+        .feature-card { background: var(--secondary); padding: 30px; border-radius: 12px; text-align: center; border-bottom: 4px solid var(--accent); }
+        .feature-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+        
+        .program-card { background: var(--white); padding: 25px; border-radius: 12px; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .program-card:hover { transform: translateY(-5px); }
+        .program-card h3 { margin-bottom: 8px; display: flex; align-items: center; gap: 10px; font-size: 1.2rem; }
+        
+        .testimonial-card { background: var(--secondary); padding: 25px; border-radius: 12px; font-style: italic; position: relative; }
+        .testimonial-card::before { content: "\201C"; font-size: 4rem; color: var(--accent); position: absolute; top: -10px; left: 10px; opacity: 0.2; }
+        .client-name { display: block; margin-top: 15px; font-weight: bold; color: var(--primary); font-style: normal; font-size: 0.9rem; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--primary); color: var(--white); padding: 40px 0; margin-top: 60px; }
+        .footer-content { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .footer-socials { display: flex; gap: 20px; margin-top: 10px; }
+        .footer-socials a { color: var(--white); font-size: 1.4rem; transition: 0.3s; }
+        .footer-socials a:hover { color: var(--accent); transform: translateY(-3px); }
+
+        /* --- WHATSAPP --- */
+        .whatsapp-wrapper { position: fixed; bottom: 30px; right: 30px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .whatsapp-float { width: 60px; height: 60px; background-color: #25d366; color: #FFF; border-radius: 50%; text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-popup { background: white; color: #333; padding: 8px 15px; border-radius: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); font-size: 0.85rem; font-weight: 600; position: relative; animation: popIn 0.5s ease-out 2s both; white-space: nowrap; }
+        .whatsapp-popup::after { content: ''; position: absolute; bottom: -8px; right: 25px; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid white; }
+        @keyframes popIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-wrapper { padding: 0 15px; height: 60px; }
+            .logo { font-size: 1.2rem; }
+            .header-socials { display: none; } 
+            .cta-btn { padding: 6px 15px; font-size: 0.8rem; margin-left: auto; }
+            
+            .hero { padding: 30px 0; }
+            .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero-text { text-align: center; }
+            .hero-text ul { display: inline-block; text-align: left; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-social-links { justify-content: center; }
+            
+            .form-card { margin: 0 auto; padding: 20px; }
+            .form-row { grid-template-columns: 1fr; gap: 10px; }
+            .whatsapp-wrapper { bottom: 20px; right: 20px; }
+
+            /* --- IMPACT SECTION MOBILE FIX --- */
+            .impact-grid {
+                /* Force 2 columns on mobile instead of 1 column stack */
+                grid-template-columns: 1fr 1fr; 
+                gap: 12px;
+                padding: 0 5px;
+            }
+            .impact-card {
+                padding: 15px 10px; /* Reduced padding */
+            }
+            .impact-number {
+                font-size: 1.6rem; /* Smaller font for mobile */
+                margin-bottom: 5px;
+            }
+            .impact-text {
+                font-size: 0.85rem;
+                line-height: 1.3;
+            }
+            .impact-icon {
+                font-size: 1.2rem;
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo"><i class="fas fa-book-open"></i> Nuun Academy </a>
+            <div class="header-socials">
+                <a href="https://youtube.com/@nuunquranacademy" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.facebook.com/nuunquranacademy" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.tiktok.com/@nuunquranacademy" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/nuunquranacademy" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <a href="#register" id="headerCtaBtn" class="cta-btn">Book Free Trial</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Connect Your Heart to the Quran.</h1>
+                <p>Expert 1-on-1 online classes for children and adults. Learn from certified Al-Azhar tutors.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Flexible Schedules (24/7)</li>
+                    <li><i class="fas fa-check-circle"></i> Certified Native Arab Tutors</li>
+                    <li><i class="fas fa-check-circle"></i> No Credit Card Required</li>
+                </ul>
+
+                <div class="hero-social">
+                    <p>Follow Our Community</p>
+                    <div class="hero-social-links">
+                        <a href="https://youtube.com/@nuunquranacademy" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/nuunquranacademy" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@nuunquranacademy" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/nuunquranacademy" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card" id="register">
+                <h3>Start Your Free Trial</h3>
+                
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullNameInput" name="name" class="form-control" placeholder="e.g. Aisha Ahmed" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>WhatsApp Number</label>
+                        <div class="phone-group">
+                            <input list="country-codes" id="code-input" class="form-control phone-code-input" placeholder="Code" required>
+                            <datalist id="country-codes">
+                                <option value="+20 (Egypt)">
+                                <option value="+1 (USA/Canada)">
+                                <option value="+44 (UK)">
+                                <option value="+61 (Australia)">
+                                <option value="+971 (UAE)">
+                                <option value="+966 (Saudi)">
+                                <option value="+49 (Germany)">
+                                <option value="+33 (France)">
+                                <option value="+91 (India)">
+                                <option value="+92 (Pakistan)">
+                                <option value="+60 (Malaysia)">
+                                <option value="+27 (SA)">
+                                <option value="+90 (Turkey)">
+                                <option value="+62 (Indonesia)">
+                            </datalist>
+                            <input type="tel" id="phone-input" class="form-control" placeholder="123 456 7890" required pattern="[0-9\s-]+" oninput="this.value = this.value.replace(/[^0-9\s-]/g, '');">
+                        </div>
+                        <span class="input-helper">Type code (e.g. "+1")</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Date & Time (Local)</label>
+                        <div class="form-row">
+                            <input type="date" name="trialDate" id="datePicker" class="form-control" required>
+                            <input type="time" name="trialTime" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-row">
+                            <div>
+                                <label>Country</label>
+                                <input list="country-list" name="country" class="form-control" placeholder="Search..." required>
+                                <datalist id="country-list">
+                                    <option value="United Kingdom">
+                                    <option value="United States">
+                                    <option value="Canada">
+                                    <option value="Australia">
+                                    <option value="UAE">
+                                    <option value="Saudi Arabia">
+                                    <option value="Egypt">
+                                    <option value="Germany">
+                                    <option value="France">
+                                    <option value="Netherlands">
+                                    <option value="Sweden">
+                                    <option value="Pakistan">
+                                    <option value="India">
+                                    <option value="Malaysia">
+                                    <option value="Singapore">
+                                    <option value="South Africa">
+                                    <option value="Nigeria">
+                                    <option value="Turkey">
+                                    <option value="Indonesia">
+                                    <option value="Qatar">
+                                    <option value="Kuwait">
+                                    <option value="Bahrain">
+                                    <option value="Oman">
+                                    <option value="New Zealand">
+                                    <option value="Ireland">
+                                    <option value="Spain">
+                                    <option value="Italy">
+                                    <option value="Switzerland">
+                                    <option value="Belgium">
+                                    <option value="Norway">
+                                    <option value="Denmark">
+                                    <option value="Brazil">
+                                    <option value="Russia">
+                                    <option value="Japan">
+                                    <option value="South Korea">
+                                </datalist>
+                            </div>
+                            <div>
+                                <label>Student Type</label>
+                                <select name="studentType" class="form-control" required>
+                                    <option value="Child">Child</option>
+                                    <option value="Adult - Male">Adult (Male)</option>
+                                    <option value="Adult - Female">Adult (Female)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Get Started Today</button>
+                    <p id="form-status" class="text-center" style="margin-top: 15px; font-size: 0.85rem;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+   <section class="section">
+        <div class="container">
+            <h2 class="text-center">Our Current Impact</h2>
+            <p class="text-center" style="max-width: 600px; margin: 10px auto 40px auto; color: #555;">Join a growing community dedicated to learning and giving back.</p>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <i class="fas fa-user-friends impact-icon"></i>
+                    <span class="impact-number">300+</span>
+                    <span class="impact-text">Active Students</span>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-hand-holding-heart impact-icon"></i>
+                    <span class="impact-number">100%</span>
+                    <span class="impact-text">Sadaqah Projects</span>
+                </div>
+                 <div class="impact-card">
+                    <i class="fas fa-chalkboard-teacher impact-icon"></i>
+                    <span class="impact-number">50+</span>
+                    <span class="impact-text">Qualified Tutors</span>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-globe-americas impact-icon"></i>
+                    <span class="impact-number">20+</span>
+                    <span class="impact-text">Countries Reached</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <div class="container">
+            <h2 class="text-center">Why Choose Nuun Academy?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Expert Teachers</h3>
+                    <p>Our tutors are Hafiz certified from Al-Azhar University, trained to teach non-native speakers.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Flexible Timing</h3>
+                    <p>Classes available 24/7. We schedule around your work, school, and family time.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-video"></i>
+                    <h3>1-on-1 Focus</h3>
+                    <p>Private video sessions ensure you or your child gets 100% of the teacher's attention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 40px;">Our Programs</h2>
+            <div class="features-grid">
+                <div class="program-card">
+                    <h3><i class="fas fa-quran"></i> Quran Studies</h3>
+                    <p>Learn Tajweed, Hifz (Memorization), and proper recitation. Suitable for all levels.</p>
+                </div>
+                <div class="program-card">
+                    <h3><i class="fas fa-language"></i> Arabic Language</h3>
+                    <p>Master reading, writing, and speaking Arabic using modern, interactive curricula.</p>
+                </div>
+                <div class="program-card">
+                    <h3><i class="fas fa-kaaba"></i> Islamic Studies</h3>
+                    <p>Comprehensive lessons in Aqidah, Fiqh, Seerah, and Islamic ethics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 40px;">What Parents Say</h2>
+            <div class="features-grid">
+                <div class="testimonial-card">
+                    <p>I was worried about my son losing his connection to Arabic. Nuun Academy has made him love his lessons. The teacher is so patient!</p>
+                    <span class="client-name">- Sister Fatima, London (UK)</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>As a busy professional, the flexible timing is perfect. I can have my Quran class before work. Highly recommended.</p>
+                    <span class="client-name">- Brother Ahmed, Toronto (Canada)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo" style="color: white;"><i class="fas fa-book-open"></i> Nuun Quran Academy</div>
+            <p>&copy; 2026 Nuun Quran Academy. All Rights Reserved.</p>
+            
+            <div class="footer-socials">
+                <a href="https://youtube.com/@nuunquranacademy" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.facebook.com/nuunquranacademy" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.tiktok.com/@nuunquranacademy" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/nuunquranacademy" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px;">Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <div class="whatsapp-wrapper">
+        <div class="whatsapp-popup">👋 Better message us on WhatsApp!</div>
+        <a href="https://wa.me/201114270635" class="whatsapp-float" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Date Picker Logic
+            const datePicker = document.getElementById('datePicker');
+            const today = new Date().toISOString().split('T')[0];
+            datePicker.setAttribute('min', today);
+
+            // LOGIC FOR BUTTON FOCUS
+            const ctaBtn = document.getElementById('headerCtaBtn');
+            const nameInput = document.getElementById('fullNameInput');
+
+            ctaBtn.addEventListener('click', function(e) {
+                // We let the anchor default behavior happen (scroll to ID)
+                // But we add a small delay to focus the input so mobile keyboards pop up
+                setTimeout(() => {
+                    nameInput.focus();
+                }, 100); 
+            });
+        });
+
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.querySelector('.submit-btn');
+            const status = document.getElementById('form-status');
+            const form = this;
+            
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbxbd6Trs2qJqc9LHxyHFUsXtsK7Md4emFHOnKYdORT2YT63vgT3a86t0pAycUflm6dAGw/exec';
+
+            btn.disabled = true;
+            btn.innerHTML = 'Booking...';
+
+            const code = document.getElementById('code-input').value;
+            const number = document.getElementById('phone-input').value;
+            const cleanCode = code.split(' ')[0]; 
+            const fullPhone = `${cleanCode} ${number}`;
+
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const offset = new Date().toString().match(/GMT[\+\-]\d+/);
+            const fullTz = `${tz} (${offset ? offset[0] : ''})`;
+
+            const formData = new FormData(form);
+            formData.append('phone', fullPhone);
+            formData.append('userTimezone', fullTz);
+
+            fetch(scriptURL, { method: 'POST', body: formData})
+                .then(response => {
+                    status.innerHTML = '<span style="color: green; font-weight: bold;">Alhamdulillah! We have received your request. We will contact you shortly via WhatsApp.</span>';
+                    btn.innerHTML = 'Submitted';
+                    form.reset();
+                })
+                .catch(error => {
+                    status.innerHTML = '<span style="color: red;">Error! Please contact us directly on WhatsApp.</span>';
+                    btn.disabled = false;
+                    btn.innerHTML = 'Get Started Today';
+                    console.error('Error!', error.message);
+                });
+        });
+    </script>
+
+</body>
+</html>
